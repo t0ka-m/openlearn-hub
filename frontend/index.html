@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenLearn Hub</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Open resource backend preview</p>
+        <h1>OpenLearn Hub</h1>
+        <p class="hero-copy">
+          Browse free learning resources by category and open them directly from
+          the backend-backed frontend.
+        </p>
+      </header>
+
+      <main class="layout">
+        <aside class="panel controls">
+          <div class="panel-heading">
+            <h2>Filters</h2>
+            <button id="refreshButton" type="button">Refresh</button>
+          </div>
+
+          <label for="categorySelect">Category</label>
+          <select id="categorySelect">
+            <option value="">All categories</option>
+          </select>
+
+          <p class="muted" id="statusText">Loading resources...</p>
+        </aside>
+
+        <section class="panel content">
+          <div class="panel-heading">
+            <h2>Resources</h2>
+            <span id="resourceCount">0 items</span>
+          </div>
+          <div id="resourceGrid" class="resource-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="resourceCardTemplate">
+      <article class="resource-card">
+        <div class="resource-meta">
+          <span class="category-badge"></span>
+        </div>
+        <h3></h3>
+        <p class="resource-url"></p>
+        <div class="card-actions">
+          <a class="action-link primary" target="_blank" rel="noreferrer">Open</a>
+          <a class="action-link" target="_blank" rel="noreferrer">Visit Source</a>
+        </div>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
